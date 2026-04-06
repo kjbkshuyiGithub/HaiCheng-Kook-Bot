@@ -126,7 +126,7 @@ python bot.py
 
 ## 许可证
 
-本项目仅供学习和交流使用。
+Apache License-2.0
 
 ---
 
@@ -252,4 +252,4 @@ Switch via `using_ws` in `config.toml`.
 
 ## License
 
-This project is for learning and communication purposes only.
+Apache License-2.0
