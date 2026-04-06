@@ -1,0 +1,59 @@
+name: Bug Report
+description: Report a bug or unexpected behavior
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the sections below.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: What happened? What did you expect to happen?
+      placeholder: "When I use /签到 command, the bot responds with an error..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1. Send `/签到` in channel
+        2. Bot replies with error
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs
+      description: Paste any relevant log output (remove sensitive info)
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: Bot Version
+      description: Which version/commit are you running?
+      placeholder: "e.g., latest / commit hash"
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection Mode
+      options:
+        - Websocket
+        - Webhook
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other context about the problem

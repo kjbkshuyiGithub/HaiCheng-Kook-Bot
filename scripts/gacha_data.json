@@ -1,0 +1,204 @@
+{
+  "characters": [
+    {
+      "name": "刻晴",
+      "star_rating": 5,
+      "element": "Electro",
+      "weapon_type": "Sword",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/12/28/291110358/9ff8ee8ce74aba031838b6d94d666ab4_9020780616513283751.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2024/11/21/404686886/73d7459f95b7e5a76197d4c0a6b619e1_4739941811071876800.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "is_up": 0
+    },
+    {
+      "name": "兹白",
+      "star_rating": 5,
+      "element": "Geo",
+      "weapon_type": "Sword",
+      "image_url": "https://your-image-host.com/character2.png",
+      "icon_url": "https://your-image-host.com/character2_icon.png",
+      "is_up": 1
+    },
+    {
+      "name": "香菱",
+      "star_rating": 4,
+      "element": "Fire",
+      "weapon_type": "Spear",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2025/05/22/291110358/3bf66ac6a3f9945152853a6f405bfd8f_4205986645876263046.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2025/07/19/291110358/e1847cfafed39900421de34f0b1040d5_7841200685491485758.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "is_up": 0
+    },
+    {
+      "name": "行秋",
+      "star_rating": 4,
+      "element": "Water",
+      "weapon_type": "Sword",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/12/28/291110358/5e73aeb688e3e84a2b0142f423539102_1542558815414592477.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2025/07/19/291110358/676ef6ea30fb8b296972aafaa81775b8_1165062551491713466.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "is_up": 0
+    },
+    {
+      "name": "法尔伽",
+      "star_rating": 5,
+      "element": "Wind",
+      "weapon_type": "Sword",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2026/01/23/291110358/802f11152ddf2f124c9c3cb5d7ef5a4d_335023472004706791.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2026/02/28/291110358/6f9cc9b00068e812f71b4828e24b228b_489561877386933844.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "is_up": 1
+    }
+  ],
+  "weapons": [
+    {
+      "name": "狼的武功歌",
+      "star_rating": 5,
+      "weapon_type": "Sword",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2026/02/19/164862578/7ed677095479e3357df04dd0e7424a47_1353187898012779762.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2026/02/19/164862578/7ed677095479e3357df04dd0e7424a47_1353187898012779762.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png"
+    },
+    {
+      "name": "风鹰剑",
+      "star_rating": 5,
+      "weapon_type": "Claymore",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2021/05/18/5700838/e181d3c03894dde1ea07044140f0ce08_2819159702591389389.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2021/05/18/5700838/e181d3c03894dde1ea07044140f0ce08_2819159702591389389.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png"
+    },
+    {
+      "name": "匣里龙吟",
+      "star_rating": 4,
+      "weapon_type": "Bow",
+      "image_url": "https://picui.ogmua.cn/s1/2026/03/03/69a6792916f95.webp",
+      "icon_url": "https://picui.ogmua.cn/s1/2026/03/03/69a6792916f95.webp"
+    },
+    {
+      "name": "匣里灭辰",
+      "star_rating": 4,
+      "weapon_type": "Polearm",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2022/07/09/302405251/86f75fcdf7e22b1e8d7653b126ab1ddc_5264649724565384912.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2022/07/09/302405251/86f75fcdf7e22b1e8d7653b126ab1ddc_5264649724565384912.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "匣里日月",
+      "star_rating": 4,
+      "weapon_type": "Catalyst",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2022/07/09/302405251/f0af407630fe23e255f6b4ddb8efb368_4219335281123037590.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2022/07/09/302405251/f0af407630fe23e255f6b4ddb8efb368_4219335281123037590.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "暗铁剑",
+      "star_rating": 3,
+      "weapon_type": "Sword",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/d33b65767d386ef61d2b65e8fad116fb_2960199715377103802.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/d33b65767d386ef61d2b65e8fad116fb_2960199715377103802.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png"
+    },
+    {
+      "name": "黎明神剑",
+      "star_rating": 3,
+      "weapon_type": "Claymore",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/d8b21f1eddb86495075ab8a867b60fe4_877634487926075195.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/d8b21f1eddb86495075ab8a867b60fe4_877634487926075195.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png"
+    },
+    {
+      "name": "讨龙英杰谭",
+      "star_rating": 3,
+      "weapon_type": "Bow",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/c05429eb437875cd01d14b92396b99f7_4969668360635705741.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/c05429eb437875cd01d14b92396b99f7_4969668360635705741.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png"
+    },
+    {
+      "name": "白缨枪",
+      "star_rating": 3,
+      "weapon_type": "Polearm",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/aff3e9ba3e1aaeaf275c9bcb88821e01_826158717773337589.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/aff3e9ba3e1aaeaf275c9bcb88821e01_826158717773337589.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png"
+    },
+    {
+      "name": "黑缨枪",
+      "star_rating": 3,
+      "weapon_type": "Catalyst",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/556dedba37db4a3a2cf3b629783cf8ef_5678766047598210979.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/05/29/160744681/556dedba37db4a3a2cf3b629783cf8ef_5678766047598210979.png?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,png"
+    },
+    {
+      "name": "银剑",
+      "star_rating": 2,
+      "weapon_type": "Sword",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "佣兵重剑",
+      "star_rating": 2,
+      "weapon_type": "Claymore",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "铁尖枪",
+      "star_rating": 2,
+      "weapon_type": "Bow",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "口袋魔导书",
+      "star_rating": 2,
+      "weapon_type": "Polearm",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "历练的猎弓",
+      "star_rating": 2,
+      "weapon_type": "Catalyst",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/00a6f793e379a3dc8d8a1567ea8f547d_6319271644645157487.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "无锋剑",
+      "star_rating": 1,
+      "weapon_type": "Sword",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "训练大剑",
+      "star_rating": 1,
+      "weapon_type": "Claymore",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "新手长枪",
+      "star_rating": 1,
+      "weapon_type": "Bow",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "学徒笔记",
+      "star_rating": 1,
+      "weapon_type": "Polearm",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    },
+    {
+      "name": "猎弓",
+      "star_rating": 1,
+      "weapon_type": "Catalyst",
+      "image_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg",
+      "icon_url": "https://upload-bbs.miyoushe.com/upload/2023/08/26/75740158/9c398923db802ab982b2efa1c7eb0c6e_5898629447961985296.jpg?x-oss-process=image//resize,s_600/quality,q_80/auto-orient,0/interlace,1/format,jpg"
+    }
+  ],
+  "pools": [
+    {
+      "name": "当期UP池-法尔伽",
+      "description": "这是当期的UP角色卡池",
+      "start_time": "2026-03-03 11:00:00",
+      "end_time": "2026-04-03 8:00:00",
+      "is_active": 1,
+      "up_characters": ["法尔伽"],
+      "characters": ["法尔伽","兹白","刻晴"],
+      "up_weapons": ["狼的武功歌"],
+      "weapons": ["风鹰剑", "匣里灭辰", "匣里龙吟"]
+    }
+  ]
+}

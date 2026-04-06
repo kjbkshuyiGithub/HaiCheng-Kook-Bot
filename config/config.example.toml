@@ -1,0 +1,60 @@
+# KOOK Bot Configuration
+# Copy this file to config.toml and fill in your values
+
+[bot]
+# Bot token from KOOK Developer Console
+# Get your token at: https://developer.kookapp.cn/app/index
+token = "your_bot_token_here"
+
+# Connection mode: true for websocket, false for webhook
+using_ws = true
+
+[webhook]
+# Webhook configuration (only used if using_ws = false)
+host = "0.0.0.0"
+port = 8080
+verify_token = "your_verify_token"
+encrypt_key = "your_encrypt_key"
+
+[channels]
+# Target channel IDs where the bot will process commands
+# You can add multiple channels
+command_channels = ["your_channel_id_here"]
+
+[mysql]
+# MySQL database configuration
+host = "localhost"
+port = 3306
+user = "bot_user"
+password = "your_mysql_password"
+database = "kook_bot_db"
+
+# Connection pool settings
+min_connections = 5
+max_connections = 10
+
+# Initialize database tables on startup
+auto_init_database = true
+
+# Auto-migrate existing JSON data on startup
+auto_migrate = true
+
+[mc_chat]
+# Minecraft-KOOK 聊天同步配置
+enabled = false
+api_url = "http://127.0.0.1:8888"
+sync_channel = ""         # KOOK 频道ID，该频道的消息同步到MC
+poll_interval = 2         # 轮询间隔（秒）
+
+[logging]
+# Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+level = "INFO"
+
+# Log file path (leave empty to disable file logging)
+log_file = "logs/bot.log"
+
+# Max log file size in MB before rotation
+max_size_mb = 10
+
+# Number of backup log files to keep
+backup_count = 5
