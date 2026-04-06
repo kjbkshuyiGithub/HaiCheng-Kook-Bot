@@ -75,7 +75,7 @@
 ### 2. 安装
 
 ```bash
-git clone https://github.com/nicholasgao/hc-tool-bot-kook.git
+git clone https://github.com/kjbkshuyiGithub/HaiCheng-Kook-Bot.git
 cd hc-tool-bot-kook
 python -m venv .venv
 # Windows
@@ -201,7 +201,7 @@ A KOOK bot built with [khl.py](https://github.com/TWT233/khl.py) SDK, featuring 
 ### 2. Installation
 
 ```bash
-git clone https://github.com/nicholasgao/hc-tool-bot-kook.git
+git clone https://github.com/kjbkshuyiGithub/HaiCheng-Kook-Bot.git
 cd hc-tool-bot-kook
 python -m venv .venv
 # Windows
