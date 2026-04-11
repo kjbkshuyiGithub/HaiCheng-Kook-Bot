@@ -134,10 +134,6 @@ class GachaHandler:
             if star >= 4:
                 items_text += f'{star_symbol} **{item["item_name"]}** ({item_type_text}) x{item["count"]}\n'
 
-            # 5星和4星显示
-            if star >= 4:
-                items_text += f'{star_symbol} **{item["item_name"]}** ({item_type}) x{item["count"]}\n'
-
         # 统计文本
         stats_text = ""
         stats_text += f"**5星**: {star_counts[5]['character']} 角色 + {star_counts[5]['weapon']} 武器\n"

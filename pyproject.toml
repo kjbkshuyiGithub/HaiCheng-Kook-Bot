@@ -1,0 +1,44 @@
+[project]
+name = "hc-tool-bot-kook"
+version = "1.0.0"
+description = "KOOK Bot built with khl.py - providing check-in, gacha, MC tools, and more"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "aiohttp>=3.13.4",
+    "khl.py>=0.3.0",
+    "toml>=0.10.2",
+    "mcstatus",
+    "aiomysql>=0.2.0",
+    "cryptography>=46.0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "flake8",
+]
+
+[project.scripts]
+bot = "bot:main"
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["bot"]
+packages = [
+    "database",
+    "database.migrations",
+    "database.repositories",
+    "handlers",
+    "handlers.gacha",
+    "scripts",
+    "utils",
+]
+
+[tool.flake8]
+max-line-length = 120
+max-complexity = 10
+select = ["E9", "F63", "F7", "F82"]

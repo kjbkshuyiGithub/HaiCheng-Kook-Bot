@@ -1,6 +1,0 @@
-aiohttp
-khl.py>=0.3.0
-toml>=0.10.2
-mcstatus
-aiomysql>=0.2.0
-cryptography

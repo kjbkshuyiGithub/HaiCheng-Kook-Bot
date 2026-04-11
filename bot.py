@@ -8,12 +8,10 @@ import random
 import re
 import sys
 from datetime import datetime
-from typing import Dict, List, Tuple
-from urllib.parse import urlencode
 
 import aiohttp
 
-from khl import Bot, Cert, Message, User, MessageTypes
+from khl import Bot, Cert, Message, MessageTypes
 from khl.card import CardMessage, Card, Module, Element, Types
 
 from database.connection import DatabaseConfig, DatabasePool, db_pool
@@ -44,7 +42,7 @@ from utils.time_utils import (
 )
 
 
-async def initialize_database(config: Config) -> None:
+async def initialize_database(config: Config) -> bool:
     """初始化数据库连接池。"""
     mysql_config = config.mysql_config
 
@@ -279,7 +277,6 @@ def main() -> None:
                     time_part = full_time.split(' ')[1] if ' ' in full_time else '00:00'
                 else:
                     # full_time 是 datetime 对象
-                    from datetime import datetime
                     if isinstance(full_time, datetime):
                         time_part = full_time.strftime('%H:%M')
                     else:
