@@ -540,7 +540,8 @@ class MusicHandler:
 
     # 用户搜索结果缓存: user_id -> (songs, selected_index)
     # selected_index 为 -1 表示尚未选择
-    _search_cache: dict[str, tuple[list[Song], int]]
+    # _search_cache: user_id -> (songs, selected_index, text_channel_id, guild_id)
+    _search_cache: dict[str, tuple[list[Song], int, str, str]]
 
     def __init__(
         self,
@@ -549,6 +550,7 @@ class MusicHandler:
         admin_users: Optional[list[str]] = None,
         default_voice_channel: str = '',
         voice_channel_aliases: Optional[dict[str, str]] = None,
+        bot: Optional[Bot] = None,
     ):
         self.api = NetEaseMusicAPI(cookie=netease_cookie)
         self.voice = VoiceConnection(bot_token)
@@ -557,6 +559,7 @@ class MusicHandler:
         self.admin_users: list[str] = admin_users or []
         self.default_voice_channel = default_voice_channel
         self.voice_channel_aliases: dict[str, str] = voice_channel_aliases or {}
+        self._bot = bot
         self._search_cache = {}
         self._play_task: Optional[asyncio.Task] = None
 
@@ -601,8 +604,17 @@ class MusicHandler:
             await msg.reply(self._card_error('未找到相关歌曲', f'搜索 "{keyword.strip()}" 无结果'))
             return
 
-        # 缓存搜索结果（尚未选择）
-        self._search_cache[msg.author_id] = (songs, -1)
+        # 缓存搜索结果及频道信息（用于按钮直接点歌时发送反馈）
+        text_ch_id = ''
+        guild_id = ''
+        try:
+            if msg.channel:
+                text_ch_id = str(msg.channel.id)
+            if hasattr(msg.channel, 'guild_id'):
+                guild_id = str(msg.channel.guild_id)  # type: ignore[attr-defined]
+        except Exception:
+            pass
+        self._search_cache[msg.author_id] = (songs, -1, text_ch_id, guild_id)
 
         card = self._build_search_card(songs, msg.author_id)
         await msg.reply(card)
@@ -618,7 +630,7 @@ class MusicHandler:
             ))
             return
 
-        songs, selected_idx = cache_entry
+        songs, selected_idx, _, _ = cache_entry
         if selected_idx < 0 or selected_idx >= len(songs):
             await msg.reply(self._card_error(
                 '尚未选择歌曲',
@@ -753,10 +765,7 @@ class MusicHandler:
         logger.info(f"管理员 {msg.author_id} 清空歌单（{count} 首）")
 
     async def handle_button_click(self, event_data) -> None:
-        """处理搜索结果卡片的按钮点击事件。
-
-        event_data 为 khl.Event 对象，通过 .body 获取事件体。
-        """
+        """处理搜索结果卡片的按钮点击事件，直接将歌曲加入播放队列。"""
         try:
             body = event_data.body if hasattr(event_data, 'body') else event_data
 
@@ -779,14 +788,59 @@ class MusicHandler:
             if not cache_entry:
                 return
 
-            songs, _ = cache_entry
+            songs, _, text_channel_id, guild_id = cache_entry
             if song_index < 0 or song_index >= len(songs):
                 return
 
-            # 记录用户的选择（等待 /点歌 确认）
-            self._search_cache[user_id] = (songs, song_index)
             song = songs[song_index]
-            logger.info(f"用户 {user_id} 选择歌曲: {song.name} (index={song_index})")
+
+            # 获取用户名
+            user_name = user_id
+            if self._bot:
+                try:
+                    user = await self._bot.client.fetch_user(user_id)
+                    user_name = user.username
+                except Exception:
+                    pass
+
+            queued = QueuedSong(
+                song=song,
+                user_id=user_id,
+                user_name=user_name,
+                channel_id=text_channel_id,
+                guild_id=guild_id,
+            )
+
+            # 加入队列并构建反馈卡片
+            if self.player.is_playing:
+                pos = self.queue.add(queued)
+                card = self._card_success(
+                    '已加入歌单',
+                    f'**{_esc(song.name)}** - {_esc(song.artist)}\n'
+                    f'专辑：{_esc(song.album)} | 时长：{song.duration_str}\n'
+                    f'排队位置：第 {pos} 位',
+                )
+            else:
+                self.queue.add(queued)
+                card = self._card_success(
+                    '正在准备播放',
+                    f'**{_esc(song.name)}** - {_esc(song.artist)}\n'
+                    f'专辑：{_esc(song.album)} | 时长：{song.duration_str}',
+                )
+
+            # 发送反馈到频道
+            if self._bot and text_channel_id:
+                try:
+                    ch = await self._bot.client.fetch_public_channel(text_channel_id)
+                    await ch.send(card)
+                except Exception as e:
+                    logger.debug(f"按钮点歌回复失败: {e}")
+
+            # 空闲时开始播放
+            if not self.player.is_playing:
+                await self._try_play_next()
+
+            logger.info(f"用户 {user_id} 通过按钮点歌: {song.name}")
 
         except Exception as e:
             logger.error(f"处理按钮点击异常: {e}", exc_info=True)
@@ -898,10 +952,13 @@ class MusicHandler:
 
         # 延迟后尝试下一首
         await asyncio.sleep(2)
+        has_more = not self.queue.is_empty()
         await self._try_play_next()
 
         # 歌单已空且不在播放中，自动离开语音频道
-        if self.queue.is_empty() and not self.player.is_playing:
+        # 必须在 _try_play_next 之前用 has_more 判断，
+        # 因为 _try_play_next 创建新 task 后立即返回，新 task 可能还没开始执行
+        if not has_more and not self.player.is_playing:
             await self.voice.leave()
             logger.info("歌单已播放完毕，已自动离开语音频道")
 
@@ -935,12 +992,12 @@ class MusicHandler:
             Module.Header('搜索结果'),
             Module.Section(Element.Text('\n'.join(song_lines), Types.Text.KMD)),
             Module.Divider(),
-            Module.Header('请点击按钮选择歌曲'),
+            Module.Header('点击按钮直接点歌'),
             Module.ActionGroup(*buttons),
             Module.Divider(),
             Module.Context(
                 Element.Text(
-                    f'找到 {len(songs)} 首歌曲 | 点击选择后使用 /点歌 确认 | 或使用 /点歌 [歌曲ID] 直接播放',
+                    f'找到 {len(songs)} 首歌曲 | 点击按钮直接点歌 | 或使用 /点歌 [歌曲ID] 直接播放',
                     Types.Text.KMD,
                 ),
             ),

@@ -852,8 +852,7 @@ def main() -> None:
 `/保底` - 查看当前保底进度和抽卡统计
 
 **点歌功能**
-`/点歌 搜索 [歌曲名]` - 搜索网易云音乐歌曲
-`/点歌 确认 [频道]` - 确认播放选择的歌曲
+`/点歌 搜索 [歌曲名]` - 搜索网易云音乐歌曲（点击按钮直接点歌）
 `/点歌 [歌曲ID] [频道]` - 通过网易云ID直接点歌
 `/点歌 下一首` - 跳过当前播放的歌曲
 `/点歌 歌单` - 查看当前歌单
@@ -912,11 +911,10 @@ def main() -> None:
                 '参数错误',
                 '用法：\n'
                 '`/点歌 搜索 [歌曲名]` - 搜索歌曲\n'
-                '`/点歌 确认 [频道]` - 确认选择\n'
                 '`/点歌 [歌曲ID] [频道]` - 直接点歌\n'
                 '`/点歌 下一首` - 跳过当前歌曲\n'
                 '`/点歌 歌单` - 查看歌单\n\n'
-                '频道可选，如：`/点歌 123456 华北加速`',
+                '搜索后点击按钮直接点歌 | 频道可选，如：`/点歌 123456 华北加速`',
             ))
 
     @bot.command(name='点歌管理')
@@ -1403,6 +1401,7 @@ def main() -> None:
                     admin_users=music_cfg['admin_users'],
                     default_voice_channel=music_cfg['default_voice_channel'],
                     voice_channel_aliases=music_cfg['voice_channel_aliases'],
+                    bot=bot_obj,
                 )
                 logger.info(
                     f"点歌功能已启用 | 管理员: {len(music_cfg['admin_users'])} 人 | "
