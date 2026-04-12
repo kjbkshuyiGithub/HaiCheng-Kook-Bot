@@ -11,7 +11,7 @@ from datetime import datetime
 
 import aiohttp
 
-from khl import Bot, Cert, Message, MessageTypes
+from khl import Bot, Cert, Message, MessageTypes, EventTypes
 from khl.card import CardMessage, Card, Module, Element, Types
 
 from database.connection import DatabaseConfig, DatabasePool, db_pool
@@ -28,6 +28,7 @@ from handlers.gacha_handler import (
     gacha_pity_command,
 )
 from handlers.mc_chat_handler import MCChatSync
+from handlers.music_handler import MusicHandler
 
 try:
     from mcstatus import JavaServer
@@ -178,6 +179,10 @@ def main() -> None:
     mc_sync = None
     mc_chat_cfg = config.mc_chat_config
     bot_self_id = None  # Bot 自身用户 ID，在 on_startup 中获取
+
+    # 点歌功能实例
+    music_handler = None
+    music_cfg = config.music_config
 
     # 积分查询命令
     @bot.command(name='积分查询')
@@ -846,6 +851,13 @@ def main() -> None:
 `/背包` - 查看我的角色和武器
 `/保底` - 查看当前保底进度和抽卡统计
 
+**点歌功能**
+`/点歌 搜索 [歌曲名]` - 搜索网易云音乐歌曲
+`/点歌 确认 [频道]` - 确认播放选择的歌曲
+`/点歌 [歌曲ID] [频道]` - 通过网易云ID直接点歌
+`/点歌 下一首` - 跳过当前播放的歌曲
+`/点歌 歌单` - 查看当前歌单
+
 **Minecraft 工具**
 `/mcping [服务器IP]` - 查询 MC 服务器状态
 `/错误日志 [日志内容]` - 上传 MC 错误报告
@@ -868,6 +880,72 @@ def main() -> None:
             )
         )
         await msg.reply(help_card)
+
+    # ── 点歌功能命令 ──
+
+    @bot.command(name='点歌')
+    async def music_command(msg: Message, *args: str):
+        """点歌命令入口。子命令: 搜索/确认/歌单/[歌曲ID]"""
+        if not music_handler:
+            await msg.reply("点歌功能未启用，请在 config.toml 中启用 [music] 配置")
+            return
+
+        arg_list = list(args)
+        sub_cmd = arg_list[0] if arg_list else ''
+
+        if sub_cmd == '搜索':
+            keyword = ' '.join(arg_list[1:]) if len(arg_list) > 1 else ''
+            await music_handler.handle_search(msg, keyword)
+        elif sub_cmd == '确认':
+            channel_alias = arg_list[1] if len(arg_list) > 1 else ''
+            await music_handler.handle_confirm(msg, bot, channel_alias)
+        elif sub_cmd == '歌单':
+            await music_handler.handle_playlist(msg)
+        elif sub_cmd == '下一首':
+            await music_handler.handle_skip(msg)
+        elif sub_cmd.isdigit():
+            # /点歌 [歌曲ID] [频道别名]
+            channel_alias = arg_list[1] if len(arg_list) > 1 else ''
+            await music_handler.handle_direct_play(msg, sub_cmd, bot, channel_alias)
+        else:
+            await msg.reply(MusicHandler._card_error(
+                '参数错误',
+                '用法：\n'
+                '`/点歌 搜索 [歌曲名]` - 搜索歌曲\n'
+                '`/点歌 确认 [频道]` - 确认选择\n'
+                '`/点歌 [歌曲ID] [频道]` - 直接点歌\n'
+                '`/点歌 下一首` - 跳过当前歌曲\n'
+                '`/点歌 歌单` - 查看歌单\n\n'
+                '频道可选，如：`/点歌 123456 华北加速`',
+            ))
+
+    @bot.command(name='点歌管理')
+    async def music_admin_command(msg: Message, *args: str):
+        """点歌管理命令入口。子命令: 强制结束/删除歌单"""
+        if not music_handler:
+            await msg.reply("点歌功能未启用")
+            return
+
+        sub_cmd = args[0] if args else ''
+
+        if sub_cmd == '强制结束':
+            await music_handler.handle_admin_stop(msg)
+        elif sub_cmd == '删除歌单':
+            await music_handler.handle_admin_clear(msg)
+        else:
+            await msg.reply(MusicHandler._card_error(
+                '参数错误',
+                '管理命令：\n'
+                '`/点歌管理 强制结束` - 强制结束当前歌曲\n'
+                '`/点歌管理 删除歌单` - 清空歌单',
+            ))
+
+    # 点歌按钮点击事件处理
+    @bot.on_event(EventTypes.MESSAGE_BTN_CLICK)
+    async def on_music_button_click(_, event_data):
+        """处理搜索结果卡片的按钮点击。"""
+        if music_handler:
+            await music_handler.handle_button_click(event_data)
 
     # MC 聊天同步：监听同步频道消息转发到 MC 服务器
     @bot.on_message()
@@ -1315,6 +1393,27 @@ def main() -> None:
         else:
             logger.info("MC聊天同步未启用（mc_chat.enabled=false 或 sync_channel 未配置）")
 
+        # 初始化点歌功能（如果已启用）
+        nonlocal music_handler
+        if music_cfg['enabled']:
+            try:
+                music_handler = MusicHandler(
+                    bot_token=config_obj.bot_token,
+                    netease_cookie=music_cfg['netease_cookie'],
+                    admin_users=music_cfg['admin_users'],
+                    default_voice_channel=music_cfg['default_voice_channel'],
+                    voice_channel_aliases=music_cfg['voice_channel_aliases'],
+                )
+                logger.info(
+                    f"点歌功能已启用 | 管理员: {len(music_cfg['admin_users'])} 人 | "
+                    f"VIP: {'已配置Cookie' if music_cfg['netease_cookie'] else '未配置'}"
+                )
+            except Exception as e:
+                logger.error(f"点歌功能初始化失败: {e}", exc_info=True)
+                music_handler = None
+        else:
+            logger.info("点歌功能未启用（music.enabled=false）")
+
         try:
             # 设置机器人状态为"正在玩 原神" (ID: 16301)
             await bot_obj.client.update_playing_game(16301)
@@ -1333,6 +1432,10 @@ def main() -> None:
         except Exception as e:
             logger.error(f"下线时发生错误: {e}", exc_info=True)
         finally:
+            # 关闭点歌功能
+            if music_handler:
+                await music_handler.close()
+                logger.info("点歌功能已关闭")
             # 关闭 MC 聊天同步
             if mc_sync:
                 await mc_sync.close()

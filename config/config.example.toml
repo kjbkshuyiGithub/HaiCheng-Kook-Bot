@@ -46,6 +46,27 @@ api_url = "http://127.0.0.1:8888"
 sync_channel = ""         # KOOK 频道ID，该频道的消息同步到MC
 poll_interval = 2         # 轮询间隔（秒）
 
+[music]
+# 点歌功能配置
+enabled = false
+
+# 网易云音乐 Cookie（用于解锁 VIP 歌曲播放）
+# 获取方式：浏览器登录 music.163.com → F12 → Network → 任意请求 → 复制 Cookie 值
+# 留空则只能播放免费歌曲
+netease_cookie = ""
+
+# 点歌功能管理员用户 ID 列表（可使用强制结束、删除歌单等管理命令）
+# 获取用户 ID：在 KOOK 中右键用户头像 → 复制 ID
+admin_users = []
+
+# 默认语音频道 ID（点歌时自动加入此频道）
+# 如果留空，将尝试加入点歌用户当前所在频道
+default_voice_channel = ""
+
+# 语音频道别名映射（用户可通过别名指定播放频道）
+# 用法：/点歌 [歌曲ID] 华北加速  或  /点歌 确认 华北加速
+voice_channel_aliases = { "[name]" = "[ID]" }
+
 [logging]
 # Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL
 level = "INFO"

@@ -119,3 +119,14 @@ class Config:
             'sync_channel': self.get('mc_chat.sync_channel', ''),
             'poll_interval': self.get('mc_chat.poll_interval', 2),
         }
+
+    @property
+    def music_config(self) -> dict[str, Any]:
+        """获取点歌功能配置。"""
+        return {
+            'enabled': self.get('music.enabled', False),
+            'netease_cookie': self.get('music.netease_cookie', ''),
+            'admin_users': self.get('music.admin_users', []),
+            'default_voice_channel': self.get('music.default_voice_channel', ''),
+            'voice_channel_aliases': self.get('music.voice_channel_aliases', {}),
+        }
